@@ -1,20 +1,20 @@
-all: prog1 prog2 prog3 prog4 progExtra1 progExtra2 progExtra3 progExtra4
-prog1: prog1.c
-	gcc -Wall -fsanitize=address,undefined -o prog1 prog1.c
-prog2: prog2.c
-	gcc -Wall -fsanitize=address,undefined -o prog2 prog2.c
-prog3: prog3.c
-	gcc -Wall -fsanitize=address,undefined -o prog3 prog3.c
-prog4: prog4.c
-	gcc -Wall -fsanitize=address,undefined -o prog4 prog4.c
-progExtra1: progExtra1.c
-	gcc -Wall -fsanitize=address,undefined -o progExtra1 progExtra1.c
-progExtra2: progExtra2.c
-	gcc -Wall -fsanitize=address,undefined -o progExtra2 progExtra2.c
-progExtra3: progExtra3.c
-	gcc -Wall -fsanitize=address,undefined -o progExtra3 progExtra3.c
-progExtra4: progExtra4.c
-	gcc -Wall -fsanitize=address,undefined -o progExtra4 progExtra4.c
-.PHONY: clean all
+override CFLAGS=-Wall -Wextra -Wshadow -Wno-unused-parameter -Wno-unused-const-variable -g -O0 -fsanitize=address,undefined
+
+ifdef CI
+override CFLAGS=-Wall -Wextra -Wshadow -Werror -Wno-unused-parameter -Wno-unused-const-variable
+endif
+
+NAME=sop-collection
+
+.PHONY: clean all tidy
+
+all: ${NAME}
+
+${NAME}: ${NAME}.c
+	gcc $(CFLAGS) -o ${NAME} ${NAME}.c
+
 clean:
-	rm prog1 prog2 prog3 prog4 progExtra1 progExtra2 progExtra3 progExtra4
+	rm -f ${NAME}
+
+tidy:
+	find . -name "skarbona_*" -delete
